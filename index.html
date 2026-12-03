@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapeCheck — TapeOut processor passport & pre-buy check on X Layer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>TapeCheck</h1>
+  <p class="sub">Passport &amp; pre-buy check for TapeOut processors on X Layer. Live on-chain data, no wallet needed to check.</p>
+  <p id="netstat" class="netstat">Connecting to X Layer…</p>
+</header>
+
+<section class="card" id="overview">
+  <h2>TapeOut on X Layer — live overview</h2>
+  <div class="grid" id="overview-grid"></div>
+</section>
+
+<section class="card">
+  <h2>Check a processor</h2>
+  <label>CPU index (0 – <span id="maxidx">?</span>)
+    <input id="cpu-index" type="number" min="0" value="0">
+  </label>
+  <button id="check-btn">Run check</button>
+  <div id="passport"></div>
+</section>
+
+<section class="card" id="quote-card" hidden>
+  <h2>Mint cost quote</h2>
+  <label>Transistors to mint <input id="mint-n" type="number" min="1" value="100"></label>
+  <div id="quote"></div>
+</section>
+
+<section class="card" id="receipt-card" hidden>
+  <h2>Anchor this check on-chain</h2>
+  <p>Snapshot hash (SHA-256 of the canonical snapshot JSON):</p>
+  <code id="snap-hash"></code>
+  <p class="hint">Anchoring writes the hash + verdict to the TapeCheckReceipts contract so anyone can verify later what this check saw. Needs a wallet on X Layer testnet (1952) with free faucet OKB.</p>
+  <button id="anchor-btn">Anchor receipt</button>
+  <p id="anchor-status"></p>
+  <details><summary>Snapshot JSON</summary><pre id="snap-json"></pre></details>
+</section>
+
+<footer>
+  <p>Reads TapeOut CPU Factory <code>0x1f09…0761</code> and Circuit Market <code>0xd89f…75DB</code> on X Layer mainnet (196). Read-only; TapeCheck never asks for funds or approvals. Built for X Layer TapeOut Accelerate.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
