@@ -15,5 +15,7 @@ td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(128,1
 code { word-break: break-all; font-size: .82rem; }
 pre { overflow: auto; font-size: .78rem; background: rgba(128,128,128,.12); padding: 10px; border-radius: 8px; }
 .ok { color: var(--acc); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+td.diff { background: rgba(184,134,11,.14); font-weight: 600; }
+a { color: var(--acc); }
 .hint { color: var(--mut); font-size: .88rem; }
 footer { color: var(--mut); font-size: .85rem; margin-top: 24px; }

@@ -27,6 +27,14 @@
   <div id="passport"></div>
 </section>
 
+<section class="card">
+  <h2>Compare two processors</h2>
+  <label>CPU A <input id="cmp-a" type="number" min="0" value="0"></label>
+  <label>CPU B <input id="cmp-b" type="number" min="0" value="477"></label>
+  <button id="compare-btn">Compare</button>
+  <div id="compare-out"></div>
+</section>
+
 <section class="card" id="quote-card" hidden>
   <h2>Mint cost quote</h2>
   <label>Transistors to mint <input id="mint-n" type="number" min="1" value="100"></label>
@@ -41,6 +49,8 @@
   <button id="anchor-btn">Anchor receipt</button>
   <p id="anchor-status"></p>
   <details><summary>Snapshot JSON</summary><pre id="snap-json"></pre></details>
+  <h3>Receipt history for this processor</h3>
+  <div id="history-out"><p class="hint">Run a check to load anchored receipts.</p></div>
 </section>
 
 <footer>
